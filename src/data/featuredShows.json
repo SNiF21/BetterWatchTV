@@ -1,0 +1,122 @@
+[
+  {
+    "id": 169,
+    "name": "Breaking Bad",
+    "genres": ["Drama", "Crime", "Thriller"],
+    "rating": 9.2,
+    "status": "Ended",
+    "premiered": "2008-01-20",
+    "image": {
+      "medium": "https://static.tvmaze.com/uploads/images/medium_portrait/501/1253519.jpg",
+      "original": "https://static.tvmaze.com/uploads/images/original_untouched/501/1253519.jpg"
+    }
+  },
+  {
+    "id": 618,
+    "name": "Better Call Saul",
+    "genres": ["Drama", "Crime", "Legal"],
+    "rating": 8.6,
+    "status": "Ended",
+    "premiered": "2015-02-08",
+    "image": {
+      "medium": "https://static.tvmaze.com/uploads/images/medium_portrait/501/1253515.jpg",
+      "original": "https://static.tvmaze.com/uploads/images/original_untouched/501/1253515.jpg"
+    }
+  },
+  {
+    "id": 156,
+    "name": "Twin Peaks",
+    "genres": ["Crime", "Mystery", "Supernatural"],
+    "rating": 8,
+    "status": "Ended",
+    "premiered": "1990-04-08",
+    "image": {
+      "medium": "https://static.tvmaze.com/uploads/images/medium_portrait/397/992910.jpg",
+      "original": "https://static.tvmaze.com/uploads/images/original_untouched/397/992910.jpg"
+    }
+  },
+  {
+    "id": 5,
+    "name": "True Detective",
+    "genres": ["Drama", "Crime", "Thriller"],
+    "rating": 8.1,
+    "status": "Running",
+    "premiered": "2014-01-12",
+    "image": {
+      "medium": "https://static.tvmaze.com/uploads/images/medium_portrait/490/1226764.jpg",
+      "original": "https://static.tvmaze.com/uploads/images/original_untouched/490/1226764.jpg"
+    }
+  },
+  {
+    "id": 787,
+    "name": "The Twilight Zone",
+    "genres": ["Science-Fiction", "Mystery", "Supernatural"],
+    "rating": 8.9,
+    "status": "Ended",
+    "premiered": "1959-10-02",
+    "image": {
+      "medium": "https://static.tvmaze.com/uploads/images/medium_portrait/398/996733.jpg",
+      "original": "https://static.tvmaze.com/uploads/images/original_untouched/398/996733.jpg"
+    }
+  },
+  {
+    "id": 30770,
+    "name": "Chernobyl",
+    "genres": ["Drama", "History"],
+    "rating": 8.9,
+    "status": "Ended",
+    "premiered": "2019-05-06",
+    "image": {
+      "medium": "https://static.tvmaze.com/uploads/images/medium_portrait/193/482599.jpg",
+      "original": "https://static.tvmaze.com/uploads/images/original_untouched/193/482599.jpg"
+    }
+  },
+  {
+    "id": 44933,
+    "name": "Severance",
+    "genres": ["Drama", "Science-Fiction", "Mystery"],
+    "rating": 7.7,
+    "status": "Running",
+    "premiered": "2022-02-18",
+    "image": {
+      "medium": "https://static.tvmaze.com/uploads/images/medium_portrait/548/1371406.jpg",
+      "original": "https://static.tvmaze.com/uploads/images/original_untouched/548/1371406.jpg"
+    }
+  },
+  {
+    "id": 335,
+    "name": "Sherlock",
+    "genres": ["Drama", "Crime", "Mystery"],
+    "rating": 8.9,
+    "status": "Ended",
+    "premiered": "2010-07-25",
+    "image": {
+      "medium": "https://static.tvmaze.com/uploads/images/medium_portrait/171/428042.jpg",
+      "original": "https://static.tvmaze.com/uploads/images/original_untouched/171/428042.jpg"
+    }
+  },
+  {
+    "id": 385,
+    "name": "Mad Men",
+    "genres": ["Drama"],
+    "rating": 8.1,
+    "status": "Ended",
+    "premiered": "2007-07-19",
+    "image": {
+      "medium": "https://static.tvmaze.com/uploads/images/medium_portrait/2/5589.jpg",
+      "original": "https://static.tvmaze.com/uploads/images/original_untouched/2/5589.jpg"
+    }
+  },
+  {
+    "id": 32,
+    "name": "Fargo",
+    "genres": ["Drama", "Comedy", "Crime"],
+    "rating": 8.6,
+    "status": "To Be Determined",
+    "premiered": "2014-04-15",
+    "image": {
+      "medium": "https://static.tvmaze.com/uploads/images/medium_portrait/487/1219631.jpg",
+      "original": "https://static.tvmaze.com/uploads/images/original_untouched/487/1219631.jpg"
+    }
+  }
+]

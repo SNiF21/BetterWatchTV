@@ -2,6 +2,7 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import ErrorBoundary from './components/common/ErrorBoundary'
 import AppLayout from './components/layout/AppLayout'
 import { CinemaThemeProvider } from './context/ThemeContext'
+import { WatchlistProvider } from './context/WatchlistContext'
 import HomePage from './pages/HomePage'
 import NotFoundPage from './pages/NotFoundPage'
 import ShowEpisodesTab from './pages/ShowEpisodesTab'
@@ -13,19 +14,21 @@ function App() {
   return (
     <ErrorBoundary>
       <CinemaThemeProvider>
-        <BrowserRouter>
-          <Routes>
-            <Route element={<AppLayout />}>
-              <Route path="/" element={<HomePage />} />
-              <Route path="/shows/:id" element={<ShowLayoutPage />}>
-                <Route index element={<ShowOverviewTab />} />
-                <Route path="episodes" element={<ShowEpisodesTab />} />
+        <WatchlistProvider>
+          <BrowserRouter>
+            <Routes>
+              <Route element={<AppLayout />}>
+                <Route path="/" element={<HomePage />} />
+                <Route path="/shows/:id" element={<ShowLayoutPage />}>
+                  <Route index element={<ShowOverviewTab />} />
+                  <Route path="episodes" element={<ShowEpisodesTab />} />
+                </Route>
+                <Route path="/watchlist" element={<WatchlistPage />} />
+                <Route path="*" element={<NotFoundPage />} />
               </Route>
-              <Route path="/watchlist" element={<WatchlistPage />} />
-              <Route path="*" element={<NotFoundPage />} />
-            </Route>
-          </Routes>
-        </BrowserRouter>
+            </Routes>
+          </BrowserRouter>
+        </WatchlistProvider>
       </CinemaThemeProvider>
     </ErrorBoundary>
   )
