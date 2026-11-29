@@ -14,7 +14,7 @@ import { FONT_MONO, FONT_SERIF } from '../../theme/cinemaTheme'
 import PosterImage from './PosterImage'
 import ProgressBar from './ProgressBar'
 
-function ShowCard({ show }) {
+function ShowCard({ show, footer = null }) {
   const { getShowEntry } = useWatchlist()
   const entry = getShowEntry(show.id)
 
@@ -162,6 +162,7 @@ function ShowCard({ show }) {
           ) : null}
         </CardContent>
       </CardActionArea>
+      {footer}
     </Card>
   )
 }
