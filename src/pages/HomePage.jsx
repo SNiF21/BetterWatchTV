@@ -161,7 +161,7 @@ function HomePage() {
           </Stack>
 
           {isLoading ? (
-            <LoadingState count={8} />
+            <LoadingState count={10} />
           ) : error ? (
             <ErrorState
               title="Search Request Failed"

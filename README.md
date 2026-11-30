@@ -45,7 +45,7 @@ BetterWatchTV lets viewers discover television series, inspect sanitized program
 ### Fresh Clone Instructions
 1. Clone the repository and enter the project directory:
    ```bash
-   git clone <repository-url>
+   git clone https://github.com/SNiF21/BetterWatchTV.git
    cd BetterWatchTV
    ```
 2. *(Optional)* Create a local `.env` file from `.env.example` if you want to override the TVmaze base URL:
@@ -86,7 +86,7 @@ BetterWatchTV lets viewers discover television series, inspect sanitized program
 
 ## Data Source & Persistence
 
-- **TVmaze API:** Live search (`GET /search/shows?q={query}`) and show + embedded episode lookups (`GET /shows/{id}?embed=episodes`) are encapsulated in [src/services/tvmazeApi.js](src/services/tvmazeApi.js).
+- **TVmaze API:** Live search (`GET /search/shows?q={query}`) and show + embedded episode lookups (`GET /shows/{id}?embed=episodes`) are encapsulated in [src/services/tvmazeApi.js](src/services/tvmazeApi.js). Note that TVmaze's `/search/shows` endpoint enforces a server-side cap of **10 results per query** with no pagination parameter.
 - **Seed Catalog:** [src/data/featuredShows.json](src/data/featuredShows.json) provides 10 verified TV series (*Breaking Bad*, *Better Call Saul*, *Twin Peaks*, *True Detective*, *The Twilight Zone*, *Chernobyl*, *Severance*, *Sherlock*, *Mad Men*, *Fargo*) for zero-latency home rendering.
 - **Local Persistence (`localStorage`):**
   - `betterwatchtv_watchlist`: Managed exclusively by [src/services/storageService.js](src/services/storageService.js) with `try/catch` guards against unavailable or corrupted JSON. Stores each tracked entry's `listStatus`, `watchedEpisodeIds`, and a lightweight show metadata snapshot (`id`, `name`, `image`, `genres`, `rating`, `status`, `totalAiredCount`, `updatedAt`) so `/watchlist` renders immediately without re-fetching every tracked show.
@@ -158,4 +158,5 @@ BetterWatchTV/
 - **Client-Side Storage Only (No Backend or Accounts):** Watchlist data is stored locally in the browser (`localStorage` key `betterwatchtv_watchlist`) and is not synchronized across devices or browsers unless exported and imported manually as JSON.
 - **TV Series Only:** Because TVmaze indexes television programming exclusively, theatrical feature films are outside the scope of this tracker.
 - **Unaired & Special Episodes Excluded from Progress:** Upcoming/TBA episodes and non-regular specials are intentionally omitted from `totalAired` and percentage calculations so unbroadcast items never lower completion progress.
+- **TVmaze Search Result Cap (Max 10 per Query):** Both the curated home catalog (`featuredShows.json`) and live search loading skeletons are aligned to **10 items**, matching TVmaze's public `/search/shows?q={query}` endpoint, which enforces a server-side limit of at most **10 ranked matches** per query without pagination.
 - **Network Requirement for Uncached Show Details & Search:** While the curated home grid and saved watchlist render offline from local data, searching new titles or loading full show overviews/episode lists requires live access to `api.tvmaze.com` (subject to TVmaze rate limits).

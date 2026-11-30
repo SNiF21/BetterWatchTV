@@ -15,7 +15,7 @@ import {
 import {
   Link as RouterLink,
   Outlet,
-  useLocation,
+  useMatch,
   useParams,
 } from 'react-router-dom'
 import EmptyState from '../components/common/EmptyState'
@@ -87,8 +87,7 @@ function ShowDetailsSkeleton() {
 
 function ShowLayoutPage() {
   const { id } = useParams()
-  const location = useLocation()
-  const isEpisodesRoute = location.pathname.endsWith('/episodes')
+  const isEpisodesRoute = Boolean(useMatch('/shows/:id/episodes'))
   const activeTab = isEpisodesRoute ? 'episodes' : 'overview'
 
   const { show, episodes, isLoading, error, isNotFound, retry } =
