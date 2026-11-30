@@ -269,8 +269,33 @@ Target completion ahead of the **December 6, 2026** deadline:
 - **Phase 4 — MUI v9 Grid & Bundle Chunking:** Used MUI v9's `Grid` `size={{ xs, sm, md, lg }}` API across card/control grids and added Rolldown `codeSplitting` groups (`vendor-mui`, `vendor-react`) in `vite.config.js` to keep production chunks well below Vite's 500 kB warning limit.
 - **Phase 6 — Watchlist Card Footer & Tab-Safe Genre Filter:** Added an optional `footer` prop to `ShowCard.jsx` to mount `WatchlistStatusSelect` below `CardActionArea` without nested interactive controls, and added a derived `effectiveGenreFilter` fallback in `WatchlistPage.jsx` when switching tabs.
 - **Phase 7 — Accessibility & Heading Hierarchy Refinements:** Updated `SeasonAccordion.jsx` (`slots={{ heading: 'div' }}`) so the "Mark Season Watched / Unwatched" button sits beside `AccordionSummary` instead of inside `role="button"` or `<h3>`; added `headingComponent` support to `EmptyState.jsx`, an `<h1>` heading to `ShowLayoutPage.jsx` error/404 screens, scrollable tabs for `375px` mobile on `ShowLayoutPage.jsx`, a `.sr-only` `<h2>` inside `WatchlistPage.jsx` tab panels, and expanded `:focus-visible` outlines in `cinemaTheme.js` and `index.css`.
+- **Phase 8 — MUI v9 `Stack` Flex Prop Alignment:** During visual screenshot inspection, moved flex layout props (`alignItems`, `justifyContent`, `flexWrap`, `gap`) into `sx` and enabled `useFlexGap` across `<Stack>` layouts (`HomePage.jsx`, `ShowLayoutPage.jsx`, `ShowEpisodesTab.jsx`, `WatchlistPage.jsx`, `ShowCard.jsx`, `EpisodeRow.jsx`, `ImportExportDialog.jsx`) to match MUI v9's `StackOwnProps` API and eliminate stretched header buttons and collapsed heading gaps.
 
 ---
 
 ## 12. Completion evidence
-*Placeholder — Will be populated in Phase 8 with desktop and mobile screenshots under `docs/screenshots/`, test/build verification results, and a plan-vs-final comparison.*
+
+### Desktop & Mobile Screenshots
+Desktop and mobile (`375px`) screenshots captured from the live application in Firefox (`docs/screenshots/`):
+
+| View | Desktop (`>=1200px`) | Mobile (`375px`) |
+|---|---|---|
+| Home & Marquee Search (`/`) | ![Home Desktop](./screenshots/home-desktop.png) | ![Home Mobile](./screenshots/home-mobile.png) |
+| Show Episodes & Progress (`/shows/30770/episodes`) | ![Show Episodes Desktop](./screenshots/show-episodes-desktop.png) | ![Show Episodes Mobile](./screenshots/show-episodes-mobile.png) |
+| Private Watchlist (`/watchlist`) | ![Watchlist Desktop](./screenshots/watchlist-desktop.png) | ![Watchlist Mobile](./screenshots/watchlist-mobile.png) |
+
+### Plan vs. Final Implementation Comparison
+
+| Planned Area | Initial Plan (`Sections 1–10`) | Final Build Outcome |
+|---|---|---|
+| **Visual Theme & Layout** | Darkroom Noir (default) + Matinee Print MUI theme, Google Fonts (`Playfair Display`, `Inter`, `IBM Plex Mono`), `FilmStripDivider`, `Navbar` marquee wordmark, `ErrorBoundary` | Implemented in `cinemaTheme.js`, `ThemeContext.jsx`, `Navbar.jsx`, `FilmStripDivider.jsx`, `AppLayout.jsx`, and `ErrorBoundary.jsx`, with theme persisted in `betterwatchtv_theme`. |
+| **Discovery & Search (`/`)** | Curated `featuredShows.json` + live TVmaze search with `AbortController`, skeletons, empty/error states | Implemented 10 verified TVmaze classics in `featuredShows.json`, debounced `useShowSearch.js` with `AbortController` + request ID guards, `ShowCard`, `PosterImage` 35mm empty-frame fallback, `LoadingState`, `ErrorState`, and `EmptyState`. |
+| **Show Details & Nested Routes (`/shows/:id`)** | Parent `ShowLayoutPage` with header, schedule, selector, progress bar, MUI Tabs, `<Outlet />` to Overview (`DOMPurify`) and Episodes (Season Accordions) | Implemented `useShowDetails.js`, `ShowLayoutPage.jsx`, `ShowOverviewTab.jsx` (`SafeHtml` + `DOMPurify`), `ShowEpisodesTab.jsx`, `SeasonAccordion.jsx`, and `EpisodeRow.jsx` sharing state cleanly via `<Outlet context={...} />`. |
+| **Episode Filtering & Auto-Status Rules** | Pure `episodeUtils.js` and immutable `watchlistReducer.js` excluding specials/unaired episodes and auto-transitioning statuses | Implemented and verified all rules (`Not Tracked`/`Planning` → `Watching`, 100% aired → `Completed`, uncheck in `Completed` → `Watching`, `Dropped` preserving `watchedEpisodeIds`). |
+| **Watchlist & Backup (`/watchlist`)** | 4 tabs with live counts, filter/sort controls, `betterwatchtv-backup-YYYY-MM-DD.json` export, and schema-validated import | Implemented `WatchlistPage.jsx`, `WatchlistControls.jsx` (title, status, genre, 4 sort modes), quick card status selector footer, and `ImportExportDialog.jsx` backed by `exportValidation.js`. |
+| **Testing & Accessibility** | 8 Vitest unit tests + skip link, landmarks, `h1→h2→h3` hierarchy, `:focus-visible`, ARIA labels, WCAG AA contrast | All 8 Vitest tests pass (`npm test`); refactored `SeasonAccordion` (`slots={{ heading: 'div' }}`), heading levels, `:focus-visible` outlines, and `375px` scrollable tabs/navbar. |
+
+### Verification Status
+- `npm test` (`vitest run`): **3 test files, 8 tests passed (8/8)**
+- `npm run build` (`vite build`): **Succeeded with 0 errors and 0 warnings**
+- `npm run lint` (`oxlint`): **0 warnings, 0 errors**

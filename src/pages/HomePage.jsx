@@ -80,7 +80,8 @@ function HomePage() {
           <Stack
             direction={{ xs: 'column', sm: 'row' }}
             spacing={1.5}
-            alignItems={{ xs: 'stretch', sm: 'center' }}
+            useFlexGap
+            sx={{ alignItems: { xs: 'stretch', sm: 'center' } }}
           >
             <TextField
               id="show-search-input"
@@ -136,11 +137,14 @@ function HomePage() {
         <Box component="section" aria-labelledby="search-results-heading">
           <Stack
             direction="row"
-            flexWrap="wrap"
-            alignItems="baseline"
-            justifyContent="space-between"
-            gap={1}
-            sx={{ mb: 2.5 }}
+            useFlexGap
+            sx={{
+              flexWrap: 'wrap',
+              alignItems: 'baseline',
+              justifyContent: 'space-between',
+              gap: 1,
+              mb: 2.5,
+            }}
           >
             <Typography id="search-results-heading" variant="h4" component="h2">
               Search Results
@@ -189,11 +193,14 @@ function HomePage() {
         <Box component="section" aria-labelledby="featured-screenings-heading">
           <Stack
             direction="row"
-            flexWrap="wrap"
-            alignItems="baseline"
-            justifyContent="space-between"
-            gap={1}
-            sx={{ mb: 2.5 }}
+            useFlexGap
+            sx={{
+              flexWrap: 'wrap',
+              alignItems: 'baseline',
+              justifyContent: 'space-between',
+              gap: 1,
+              mb: 2.5,
+            }}
           >
             <Typography
               id="featured-screenings-heading"

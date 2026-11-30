@@ -59,7 +59,7 @@ function ShowDetailsSkeleton() {
   return (
     <Stack spacing={3} role="status" aria-label="Loading show details">
       <Paper variant="outlined" sx={{ p: { xs: 2.5, sm: 3 } }}>
-        <Stack direction={{ xs: 'column', md: 'row' }} spacing={3}>
+        <Stack direction={{ xs: 'column', md: 'row' }} spacing={3} useFlexGap>
           <Skeleton
             variant="rectangular"
             sx={{
@@ -67,6 +67,7 @@ function ShowDetailsSkeleton() {
               aspectRatio: '2 / 3',
               height: 'auto',
               mx: { xs: 'auto', md: 0 },
+              alignSelf: { xs: 'center', md: 'flex-start' },
               flexShrink: 0,
             }}
           />
@@ -221,11 +222,16 @@ function ShowLayoutPage() {
       </Box>
 
       <Paper variant="outlined" sx={{ p: { xs: 2, sm: 3 } }}>
-        <Stack direction={{ xs: 'column', md: 'row' }} spacing={3}>
+        <Stack
+          direction={{ xs: 'column', md: 'row' }}
+          spacing={3}
+          useFlexGap
+        >
           <Box
             sx={{
               width: { xs: 180, sm: 210, md: 220 },
               mx: { xs: 'auto', md: 0 },
+              alignSelf: { xs: 'center', md: 'flex-start' },
               flexShrink: 0,
               border: 1,
               borderColor: 'divider',
@@ -251,9 +257,12 @@ function ShowLayoutPage() {
 
               <Stack
                 direction="row"
-                flexWrap="wrap"
-                alignItems="center"
-                gap={1}
+                useFlexGap
+                sx={{
+                  flexWrap: 'wrap',
+                  alignItems: 'center',
+                  gap: 1,
+                }}
               >
                 <Chip
                   icon={<StarIcon fontSize="small" />}
@@ -289,8 +298,11 @@ function ShowLayoutPage() {
 
             <Stack
               direction={{ xs: 'column', sm: 'row' }}
-              alignItems={{ xs: 'stretch', sm: 'center' }}
-              gap={2}
+              useFlexGap
+              sx={{
+                alignItems: { xs: 'stretch', sm: 'center' },
+                gap: 2,
+              }}
             >
               <WatchlistStatusSelect
                 value={entry?.listStatus || 'Not Tracked'}

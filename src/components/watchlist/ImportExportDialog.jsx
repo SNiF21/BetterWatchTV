@@ -156,9 +156,12 @@ function ImportExportDialog({ open, onClose }) {
 
             <Stack
               direction="row"
-              flexWrap="wrap"
-              alignItems="center"
-              gap={1.5}
+              useFlexGap
+              sx={{
+                flexWrap: 'wrap',
+                alignItems: 'center',
+                gap: 1.5,
+              }}
             >
               <Button
                 component="label"

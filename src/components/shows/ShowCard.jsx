@@ -96,10 +96,13 @@ function ShowCard({ show, footer = null }) {
 
           <Stack
             direction="row"
-            alignItems="center"
-            flexWrap="wrap"
-            gap={1}
-            sx={{ color: 'text.secondary' }}
+            useFlexGap
+            sx={{
+              alignItems: 'center',
+              flexWrap: 'wrap',
+              gap: 1,
+              color: 'text.secondary',
+            }}
           >
             <Box
               sx={{
@@ -134,7 +137,11 @@ function ShowCard({ show, footer = null }) {
           </Stack>
 
           {visibleGenres.length > 0 ? (
-            <Stack direction="row" flexWrap="wrap" gap={0.75}>
+            <Stack
+              direction="row"
+              useFlexGap
+              sx={{ flexWrap: 'wrap', gap: 0.75 }}
+            >
               {visibleGenres.map((genre) => (
                 <Chip
                   key={genre}

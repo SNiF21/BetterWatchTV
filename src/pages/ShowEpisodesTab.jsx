@@ -53,9 +53,12 @@ function ShowEpisodesTab() {
     <Stack spacing={2.5}>
       <Stack
         direction={{ xs: 'column', sm: 'row' }}
-        alignItems={{ xs: 'flex-start', sm: 'baseline' }}
-        justifyContent="space-between"
-        gap={1}
+        useFlexGap
+        sx={{
+          alignItems: { xs: 'flex-start', sm: 'baseline' },
+          justifyContent: 'space-between',
+          gap: 1,
+        }}
       >
         <Typography variant="h5" component="h2" sx={{ fontFamily: FONT_SERIF }}>
           Season &amp; Episode Log

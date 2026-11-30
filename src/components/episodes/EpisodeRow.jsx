@@ -33,15 +33,22 @@ function EpisodeRow({ episode, watched = false, onToggle }) {
     >
       <Stack
         direction="row"
-        alignItems="center"
-        justifyContent="space-between"
         spacing={1}
+        useFlexGap
+        sx={{
+          alignItems: 'center',
+          justifyContent: 'space-between',
+        }}
       >
         <Stack
           direction="row"
-          alignItems="center"
           spacing={1}
-          sx={{ minWidth: 0, flexGrow: 1 }}
+          useFlexGap
+          sx={{
+            alignItems: 'center',
+            minWidth: 0,
+            flexGrow: 1,
+          }}
         >
           <Checkbox
             checked={watched}
@@ -57,8 +64,9 @@ function EpisodeRow({ episode, watched = false, onToggle }) {
           <Box sx={{ minWidth: 0, flexGrow: 1 }}>
             <Stack
               direction={{ xs: 'column', sm: 'row' }}
-              alignItems={{ xs: 'flex-start', sm: 'baseline' }}
               spacing={{ xs: 0.25, sm: 1.25 }}
+              useFlexGap
+              sx={{ alignItems: { xs: 'flex-start', sm: 'baseline' } }}
             >
               <Typography
                 component="span"
@@ -88,9 +96,13 @@ function EpisodeRow({ episode, watched = false, onToggle }) {
 
             <Stack
               direction="row"
-              flexWrap="wrap"
-              gap={1.25}
-              sx={{ mt: 0.25, color: 'text.secondary' }}
+              useFlexGap
+              sx={{
+                flexWrap: 'wrap',
+                gap: 1.25,
+                mt: 0.25,
+                color: 'text.secondary',
+              }}
             >
               {episode.airdate ? (
                 <Typography

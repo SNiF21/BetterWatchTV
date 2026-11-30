@@ -110,9 +110,12 @@ function WatchlistPage() {
     <Stack spacing={3}>
       <Stack
         direction={{ xs: 'column', sm: 'row' }}
-        alignItems={{ xs: 'flex-start', sm: 'flex-end' }}
-        justifyContent="space-between"
-        gap={2}
+        useFlexGap
+        sx={{
+          alignItems: { xs: 'flex-start', sm: 'flex-end' },
+          justifyContent: 'space-between',
+          gap: 2,
+        }}
       >
         <Box>
           <Typography
