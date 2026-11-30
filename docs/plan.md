@@ -264,7 +264,11 @@ Target completion ahead of the **December 6, 2026** deadline:
 ---
 
 ## 11. Changes during development
-*Placeholder — No development changes yet. Any deviations from this initial plan during Phases 2–7 will be appended here chronologically without altering Sections 1–10.*
+- **Phase 1 — Repository Root Flattening:** Moved the initial Vite project scaffold out of the nested `BetterWatchTV/` subfolder into the repository root so `package.json`, `vite.config.js`, `docs/`, and `src/` sit directly at the project root.
+- **Phases 2–3 — Context Hook Module Split:** Placed context objects and custom consumer hooks (`useThemeMode`, `useWatchlist`) in separate `.js` modules (`src/context/cinemaThemeContext.js`, `src/context/watchlistStateContext.js`) alongside `ThemeContext.jsx` and `WatchlistContext.jsx` so Vite Fast Refresh and `oxlint` (`react/only-export-components`) run with zero warnings.
+- **Phase 4 — MUI v9 Grid & Bundle Chunking:** Used MUI v9's `Grid` `size={{ xs, sm, md, lg }}` API across card/control grids and added Rolldown `codeSplitting` groups (`vendor-mui`, `vendor-react`) in `vite.config.js` to keep production chunks well below Vite's 500 kB warning limit.
+- **Phase 6 — Watchlist Card Footer & Tab-Safe Genre Filter:** Added an optional `footer` prop to `ShowCard.jsx` to mount `WatchlistStatusSelect` below `CardActionArea` without nested interactive controls, and added a derived `effectiveGenreFilter` fallback in `WatchlistPage.jsx` when switching tabs.
+- **Phase 7 — Accessibility & Heading Hierarchy Refinements:** Updated `SeasonAccordion.jsx` (`slots={{ heading: 'div' }}`) so the "Mark Season Watched / Unwatched" button sits beside `AccordionSummary` instead of inside `role="button"` or `<h3>`; added `headingComponent` support to `EmptyState.jsx`, an `<h1>` heading to `ShowLayoutPage.jsx` error/404 screens, scrollable tabs for `375px` mobile on `ShowLayoutPage.jsx`, a `.sr-only` `<h2>` inside `WatchlistPage.jsx` tab panels, and expanded `:focus-visible` outlines in `cinemaTheme.js` and `index.css`.
 
 ---
 

@@ -169,6 +169,11 @@ function WatchlistPage() {
       >
         <Stack spacing={3}>
           {tabEntries.length > 0 ? (
+            <Typography component="h2" className="sr-only">
+              {activeTab} programmes
+            </Typography>
+          ) : null}
+          {tabEntries.length > 0 ? (
             <WatchlistControls
               searchQuery={searchQuery}
               onSearchChange={setSearchQuery}

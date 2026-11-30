@@ -156,6 +156,7 @@ function ShowLayoutPage() {
       <EmptyState
         eyebrow="404 • REEL NOT FOUND"
         title="Programme Not Found"
+        headingComponent="h1"
         description={error || `Show #${id} does not exist in the TVmaze archive.`}
         action={
           <Button component={RouterLink} to="/" variant="contained">
@@ -180,6 +181,9 @@ function ShowLayoutPage() {
             Programme Guide
           </Button>
         </Box>
+        <Typography variant="h4" component="h1">
+          Programme Unavailable
+        </Typography>
         <ErrorState
           title="Unable to Load Programme"
           message={error || 'Could not retrieve programme details.'}
@@ -314,7 +318,13 @@ function ShowLayoutPage() {
       </Paper>
 
       <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
-        <Tabs value={activeTab} aria-label="Show detail sections">
+        <Tabs
+          value={activeTab}
+          variant="scrollable"
+          scrollButtons="auto"
+          allowScrollButtonsMobile
+          aria-label="Show detail sections"
+        >
           <Tab
             label="Programme / Overview"
             value="overview"

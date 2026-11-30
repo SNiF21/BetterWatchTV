@@ -98,10 +98,11 @@ export function createCinemaTheme(mode = 'dark') {
             backgroundColor: paletteTokens.backgroundDefault,
             color: paletteTokens.textPrimary,
           },
-          'a:focus-visible, button:focus-visible, [tabindex]:focus-visible': {
-            outline: `2px solid ${paletteTokens.actionPrimary}`,
-            outlineOffset: '2px',
-          },
+          'a:focus-visible, button:focus-visible, [tabindex]:focus-visible, [role="button"]:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible':
+            {
+              outline: `2px solid ${paletteTokens.actionPrimary}`,
+              outlineOffset: '2px',
+            },
         },
       },
       MuiAppBar: {

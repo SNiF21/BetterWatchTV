@@ -102,6 +102,8 @@ function Navbar() {
                     fontFamily: FONT_MONO,
                     fontSize: { xs: '0.78rem', sm: '0.85rem' },
                     letterSpacing: '0.04em',
+                    whiteSpace: 'nowrap',
+                    minWidth: 'auto',
                     '&.active': {
                       color: theme.palette.text.primary,
                       borderBottomColor: theme.palette.primary.main,

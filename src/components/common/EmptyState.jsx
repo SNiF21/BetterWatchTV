@@ -7,6 +7,7 @@ function EmptyState({
   title = 'No programmes found',
   description = '',
   action = null,
+  headingComponent = 'h2',
 }) {
   return (
     <Paper
@@ -31,7 +32,7 @@ function EmptyState({
       </Typography>
       <Typography
         variant="h5"
-        component="h2"
+        component={headingComponent}
         gutterBottom
         sx={{ fontFamily: FONT_SERIF }}
       >
